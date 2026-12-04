@@ -1,0 +1,359 @@
+\documentclass[final,12pt,3p,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usepackage{booktabs}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary material: Access pricing and carrier participation in open parcel locker networks},pdfauthor={},pdfcreator={},pdfproducer={}}
+\externaldocument[M-]{main}
+\newcommand{\bQ}{\bar{Q}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary material for ``\emph{Access pricing and carrier participation in open parcel locker networks''}}
+\end{frontmatter}
+
+
+Equation, section, table, and figure numbers without the prefix S refer to the paper. All results use the calibration of Section~\ref{M-sec:calibration} unless stated otherwise: a shared network of 1,713 PLs at population-proportional random sites beside the carriers' own networks, selective listing, $\theta=3.01$ EUR/km, $\tau=0.92$ EUR fitted to InPost's observed PL share, handling times from \citet{hovi2024}, and own networks served on separate rounds ($\rho_i^{\circ}=1$).
+
+
+\section{Computation and reproducibility}\label{s:comp}
+
+\emph{Repository.} The locker census, the population grid of the region, the recipient sample, the volume allocation rules, and the scripts that produce every table and figure of the paper and of this supplement are in the repository named in the paper's data availability statement. One command rebuilds all results; the result files are included.
+
+\emph{Recipients and distances.} Recipients are 400,000 locations drawn with replacement from the cells of the population grid in proportion to population, with a uniform offset inside the 100 m cell (random seed 11). Coordinates of PLs and recipients are expressed in kilometers on a common local plane. All distances are straight-line (Euclidean) distances; the walking cost $\theta$ prices them one way. For each recipient and each network, the nearest PL is found with a $k$-d tree.
+
+\emph{Walking-distance tables.} For every carrier and every configuration (shared PLs only; own PLs only; own and shared PLs at each listing margin), the share of recipients whose offered PL lies within distance $x$, their summed walking distance, and the number of recipients assigned to each PL are tabulated on a grid of 389 distances: steps of 5 m up to 1 km, 20 m up to 3 km, and 250 m up to 25 km. No smoothing is applied, so no spline settings enter the results. The cut-off distance of the marginal recipient solves Eq.~\eqref{M-eq:choice} by bisection (34 iterations), with the externality evaluated at the resulting volume.
+
+\emph{Plans.} A carrier's offer is searched on a grid of 121 values between 0 and 1.6 EUR, and its listing margin on the 12 values 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.0, and 1.5 km. A plan must send at least 0.1 percent of the carrier's parcels through shared PLs, which implements the lower bound $v_i$ of Proposition~\ref{M-prop:threshold}. The number of PLs visited follows Eq.~\eqref{M-eq:meff} with the tabulated assignment counts.
+
+\emph{Equilibrium and fees.} At a fee and a participating set, volumes are the fixed point of the carriers' best responses (tolerance 0.001 parcels a day, damping 0.5 after five iterations, at most 200 iterations). During the search, a carrier's costs are interpolated in the other carriers' volume on a 61-point grid; all reported thresholds and outcomes are recomputed without interpolation, and the two agree to 0.0001 EUR. The largest equilibrium at a fee is found from full participation by removing, one at a time, the carrier with the most negative gain; the smallest from the carriers that would join an empty network by adding those that gain; all sustainable profiles are enumerated at the owner's fee. The owner's fee is searched on a grid of 0.01 EUR between 0 and 1.2 EUR, augmented with both sides of every carrier's threshold, and refined on a grid of 0.001 EUR around the best point. The cost-recovery problem~\eqref{M-eq:ramsey} is solved on a fee grid of 0.002 EUR; the two-part tariff on a fee grid of 0.01 EUR, with the fixed charge set at each fee to the largest value that each participating set accepts; carrier-specific fees on a grid of 0.005 EUR.
+
+\emph{Shared network.} Under the baseline rule, the sites of the shared PLs are drawn without replacement from the recipient sample (seed 1000 for the baseline draw, 1001 and 1002 for the two further draws). Under the second rule, they are a random subset of the 2,832 existing PL sites (seed 1000). Under the third, they are the centroids of a $k$-means partition (one initialization, 30 iterations, seed 1000) of 100,000 recipients drawn from the sample.
+
+\emph{Checks of the formulas.} Two scripts in the repository (folder \texttt{proof\_checks}) compare the formulas and inequalities of Section~\ref{M-sec:analysis} with brute-force computation from the definitions of Section~\ref{M-sec:model}, on at least 4,000 draws each, which include boundary and degenerate values (ties, plans with no saving, the largest admissible number of PLs, the two routing modes, no stop cost, and shares close to 0 and to 1): Propositions~\ref{M-prop:threshold}, \ref{M-prop:decomp}, and \ref{M-prop:base} on sets of plans, with the threshold in exact rational arithmetic, and Propositions~\ref{M-prop:convex} to \ref{M-prop:forces}, Lemma~\ref{M-lem:margin}, and Corollary~\ref{M-cor:total} on parameter values of the uniform model. They find no discrepancy. These checks guard against errors of transcription and implementation; they are not evidence for the propositions, whose proofs are in \ref{M-app:proofs} of the paper.
+
+
+\section{Calibration of costs and preferences}\label{s:costs}
+
+\emph{Handling costs.} \citet[Table~3.3]{hovi2024} report time components estimated from a parcel carrier's operational data in Oslo. An unattended home stop takes 145 s (15 s parking, 10 s organizing parcels, 10 s walking, 50 s delivery, 60 s preparing the next stop) and an attended one 225 s. At a PL, the stop takes 148 s (30 s parking, 18 s organizing, 10 s walking, 90 s preparing the next stop) plus 30 s per parcel at five parcels per stop, falling to 21 s at 30. We value these times at the 2025 Polish labor cost in transportation and storage (section H of the European statistical classification of economic activities), 17.9 EUR per hour \citep{eurostat2026lc}: $h=0.72$, $h^{\mathrm{L}}=0.74$, and $\ell=0.15$ EUR. The economy-wide labor cost is 19.1 EUR per hour.
+
+\emph{Vehicle cost.} \citet[Table~2]{brotcorne2019} decompose the operating cost of a diesel van in urban parcel delivery into purchase or lease, taxes, insurance, maintenance and repair, tires, fuel, and personnel, for 25,000 km a year. Without personnel, the cost is 0.4443 EUR/km. Since $h$ and $h^{\mathrm{L}}$ cover the driver's time at stops, $c$ adds the driver's time while driving, at Warsaw's 2025 average traffic speed of 24.6 km/h (10 km in 24 min 23 s; \citealp{tomtom2026}): $c=0.4443+17.9/24.6=1.17$ EUR/km.
+
+\emph{Walking cost.} $\theta=3.01$ EUR/km is the Polish value of in-vehicle time for urban car commuting in 2010, 3.84 EUR/h (\citealp{wardman2016}, Table~9), times the urban non-business walk-time multiplier of 1.45, uprated to 2025 in proportion to Polish gross domestic product (GDP) per capita, 9,490 EUR in 2010 and 24,710 EUR in 2025 \citep{eurostat2026gdp}, and divided by the average walking speed of 1.34 m/s, or 4.82 km/h \citep{bosina2017}. A unit income elasticity is close to the 1.03 that \citet{wardman2016} estimate for GDP per capita at purchasing power parity. The value prices one-way distance (\ref{M-as:choice}).
+
+\emph{Fit of $\tau$.} Given $\theta$, $\tau$ is chosen so that InPost's PL share on its own network, with separate locker rounds, equals its observed 2025 national share of 0.794; this gives $\tau=0.922$ EUR. At the fit, InPost makes no offer, so the fitted $\tau$ depends on $\theta$ and on the measured walking distances to InPost's PLs. Section~\ref{s:robust} refits $\tau$ for other walking costs.
+
+\emph{External cost of driving.} $e=0.247$ EUR per vehicle-kilometer is the average external cost of a light commercial vehicle in the European Union reported by \citet[Table~2]{schroten2019}, in 2016 prices, covering accidents, air pollution, climate, noise, congestion, well-to-tank emissions, and habitat damage. A value specific to Poland or to urban driving was not available to us; because the external cost of driving is about 1 percent of the welfare gain (Section~\ref{M-sec:rq3}), a value several times larger would not change the comparisons of the paper.
+
+\emph{Fixed cost of a PL.} \citet{seghezzi2022} use 20,000 EUR to purchase and install a PL and 5,000 EUR a year for land occupation, energy, and maintenance in an urban area, and \citet{mercurio2026} cite 5,000 to 30,000 EUR for an installation. The reference value of 6,333 EUR per PL a year spreads the purchase cost without interest over 15 years, the useful life that InPost applies to its automated parcel machines \citep{inpost2025ar}. Other published depreciation periods are shorter and give a higher cost: InPost applied 10 years in 2021 \citep{inpost2022ar}, which gives 7,000 EUR, and the Finnish postal operator applies 3 to 7 years to its PLs \citep{posti2025}, which gives about 7,900 to 11,700 EUR. Tables~\ref{M-tab:ramsey} and \ref{M-tab:size} can be read at any other value: the surplus per PL a year in those tables is the largest fixed cost that the fee can recover.
+
+
+\section{The locker census}\label{s:census}
+
+\emph{Unit and counts.} The census contains 2,832 PL machines extracted from OpenStreetMap with an Overpass query on 24 August 2026, each a point with an operator or brand tag: 1,713 InPost, 293 DPD, 251 UPS, 224 ORLEN Paczka, 179 DHL, 108 Allegro, 27 Poczta Polska, and 37 others (18 without an operator tag, 2 tagged GLS, and 17 of retailers, libraries, and other operators). A PL stop in the model is one machine. Grouping machines of the same operator that stand within 30 m of each other gives 1662 sites for InPost's 1713 machines, 292 for DPD's 293, and 223 for ORLEN Paczka's 224; no other operator has machines that close together. Across operators, the 2,832 machines stand at 2375 such sites. Treating each group of one operator as a single stop changes no threshold by more than 0.001 EUR and leaves the owner's fee at 0.414 EUR. In the baseline, the shared PLs are additional and are not co-located with existing ones, so a full stop cost at each is appropriate; a network sited next to existing machines would save part of the parking and walking time, which the model does not credit.
+
+\emph{Validation against the operator's list.} InPost publishes the list of its points. On 13 November 2026, 11 weeks after the census, the list for the Mazowieckie province contained 4,894 points, of which 2,092 lie in the region: 1,828 PL machines (1,740 operating, 78 created and not yet operating, 10 disabled), 46 refrigerated machines, and 218 staffed pickup points. Of the 1,713 InPost PLs in the census, 1,616 match an operating machine in the list by locker code, at a median distance of 3 m, and 11 more match by position within 50 m, so 95 percent of the census is confirmed. Of the 86 that are not, 37 carry codes that are no longer in the list, 26 are listed under another type, 8 are disabled, 8 have no code in the census, and 7 lie outside the region or are not yet operating in the list. The list contains 113 operating machines that the census lacks, 6.5 percent of the list; some of them opened between the two dates. Table~\ref{tab:census} repeats the main results with InPost's own network taken from the list. A recipient's mean distance to the nearest InPost PL falls from 249 to 242 m, InPost's threshold does not change, all eight carriers participate at the owner's fee, and InPost sends between 5 and 8 percent of its parcels through shared PLs, against 8.4 percent with the census.
+
+\emph{Other operators.} No comparable list was available to us for the other operators. DHL operates 179 PLs but is not one of the eight carriers, because the regulator's ranking does not report it separately; its volume is spread over the modeled carriers. OpenStreetMap is contributed and not surveyed, so the census of the other operators is a lower bound, and we test the consequence. Table~\ref{tab:missing} adds PLs at population-proportional random sites to every own network except InPost's, and separately removes 10 percent of InPost's. More PLs for the rivals lower their thresholds, UPS's most, and reduce the volume they buy; InPost's threshold and its share through shared PLs do not move. The conclusions of Section~\ref{M-sec:rq2} therefore do not rest on the completeness of the rivals' networks in the census.
+
+\begin{table}[ht!]
+\centering
+\caption{InPost's own network from the census and from the operator's list of 13 November 2026 (1,740 operating PL machines in the region): InPost's threshold and the owner's fee (EUR per parcel), the number of carriers joining, InPost's share of parcels sent through shared PLs, and welfare relative to its maximum. In the last row, $\tau$ is refitted to InPost's observed PL share on the listed network ($\tau=0.895$ EUR).}\label{tab:census}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{5}{c}{$\rho=1$} & \multicolumn{5}{c}{$\rho=0$}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+\textbf{InPost's network} & \textbf{Threshold} & $a^{P}$ & \textbf{Joining} & \textbf{Share} & \textbf{Welfare} & \textbf{Threshold} & $a^{P}$ & \textbf{Joining} & \textbf{Share} & \textbf{Welfare}\\
+\midrule
+Census & 0.574 & 0.414 & 8 & 0.084 & 0.837 & 0.589 & 0.491 & 8 & 0.058 & 0.803\\
+Operator's list & 0.574 & 0.419 & 8 & 0.051 & 0.797 & 0.589 & 0.491 & 8 & 0.051 & 0.801\\
+Operator's list, $\tau$ refitted & 0.574 & 0.413 & 8 & 0.076 & 0.829 & 0.588 & 0.487 & 8 & 0.051 & 0.793\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Sensitivity to PLs missing from the census, $\rho=1$: thresholds (EUR per parcel), the owner's fee, the carriers it excludes, and the shares of parcels sent through shared PLs at that fee.}\label{tab:missing}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Case} & \textbf{InPost} & \textbf{UPS} & \textbf{DPD} & $a^{P}$ & \textbf{Excluded} & \textbf{InPost's share} & \textbf{UPS's share}\\
+\midrule
+Baseline & 0.574 & 0.432 & 0.563 & 0.414 & none & 0.084 & 0.528\\
+Rivals' own PLs $+25$\% & 0.574 & 0.424 & 0.555 & 0.416 & none & 0.084 & 0.470\\
+Rivals' own PLs $+50$\% & 0.574 & 0.402 & 0.547 & 0.401 & none & 0.084 & 0.407\\
+Rivals' own PLs $+100$\% & 0.574 & 0.375 & 0.536 & 0.416 & UPS & 0.084 & 0.000\\
+InPost's own PLs $-10$\% & 0.576 & 0.432 & 0.563 & 0.418 & none & 0.099 & 0.528\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Thresholds, plans, and volumes}\label{s:thr}
+
+Table~\ref{tab:rho} reports the follower thresholds under selective listing at five values of route separation, and Table~\ref{tab:plans} each carrier's plan and volume at the owner's fee and at the welfare-maximizing fee. Table~\ref{tab:demand} gives the share of each carrier's parcels sent through shared PLs at selected fees, the data of Fig.~\ref{M-fig:thresholds}, panel A. The identity of Proposition~\ref{M-prop:decomp} holds in the computed plans to within $10^{-14}$ EUR.
+
+\begin{table}[ht!]
+\centering
+\caption{Follower thresholds under selective listing by route separation $\rho$, and pioneer thresholds at $\rho=1$ (EUR per parcel).}\label{tab:rho}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Carrier} & $\rho=0$ & 0.25 & 0.5 & 0.75 & 1 & \textbf{Pioneer}, $\rho=1$\\
+\midrule
+FedEx & 0.510 & 0.446 & 0.429 & 0.421 & 0.419 & 0.399\\
+UPS & 0.492 & 0.463 & 0.447 & 0.437 & 0.432 & 0.416\\
+Poczta Polska & 0.544 & 0.503 & 0.490 & 0.482 & 0.479 & 0.464\\
+GLS & 0.562 & 0.520 & 0.508 & 0.501 & 0.498 & 0.485\\
+ORLEN Paczka & 0.553 & 0.533 & 0.521 & 0.513 & 0.508 & 0.500\\
+Allegro & 0.581 & 0.563 & 0.553 & 0.547 & 0.542 & 0.538\\
+DPD & 0.589 & 0.580 & 0.573 & 0.567 & 0.563 & 0.562\\
+InPost & 0.589 & 0.584 & 0.580 & 0.577 & 0.574 & 0.574\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Plans at the owner's fee $a^{P}=0.414$ EUR and at the welfare-maximizing fee $a^{W}=0.030$ EUR, $\rho=1$: listing margin $\xi_i$ (km), parcels a day through shared PLs $V_i$, shares collected from shared and own PLs, and the carrier's gain (EUR a day).}\label{tab:plans}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{5}{c}{\textbf{At} $a^{P}$} & \multicolumn{4}{c}{\textbf{At} $a^{W}$}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}
+\textbf{Carrier} & $\xi_i$ & $V_i$ & $s_i^{\mathrm{S}}$ & $s_i^{\mathrm{O}}$ & \textbf{Gain} & $\xi_i$ & $V_i$ & $s_i^{\mathrm{S}}$ & $s_i^{\mathrm{O}}$\\
+\midrule
+FedEx & -- & 5,946 & 0.802 & 0.000 & 29 & -- & 5,817 & 0.785 & 0.000\\
+UPS & 0.25 & 4,475 & 0.528 & 0.227 & 78 & 0.1 & 5,417 & 0.639 & 0.165\\
+Poczta Polska & 0.2 & 7,728 & 0.782 & 0.019 & 501 & 0 & 7,706 & 0.780 & 0.010\\
+GLS & -- & 9,514 & 0.802 & 0.000 & 793 & -- & 9,308 & 0.785 & 0.000\\
+ORLEN Paczka & 0.2 & 8,937 & 0.603 & 0.188 & 789 & 0.05 & 10,391 & 0.701 & 0.115\\
+Allegro & 0.2 & 13,539 & 0.685 & 0.107 & 1,698 & 0.05 & 14,625 & 0.740 & 0.059\\
+DPD & 0.25 & 15,766 & 0.532 & 0.236 & 2,333 & 0.05 & 20,164 & 0.680 & 0.132\\
+InPost & 0.25 & 10,241 & 0.084 & 0.785 & 1,148 & 0.05 & 45,183 & 0.369 & 0.547\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Share of each carrier's parcels sent through shared PLs, the owner's operating surplus, and welfare, by fee (EUR per parcel), $\rho=1$.}\label{tab:demand}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Carrier} & 0 & 0.03 & 0.1 & 0.2 & 0.3 & 0.4 & 0.414 & 0.45 & 0.5 & 0.55\\
+\midrule
+FedEx & 0.775 & 0.785 & 0.797 & 0.800 & 0.802 & 0.802 & 0.802 & 0.000 & 0.000 & 0.000\\
+UPS & 0.671 & 0.639 & 0.607 & 0.609 & 0.569 & 0.528 & 0.528 & 0.000 & 0.000 & 0.000\\
+Poczta Polska & 0.770 & 0.780 & 0.789 & 0.789 & 0.786 & 0.782 & 0.782 & 0.783 & 0.000 & 0.000\\
+GLS & 0.775 & 0.785 & 0.797 & 0.800 & 0.802 & 0.802 & 0.802 & 0.804 & 0.000 & 0.000\\
+ORLEN Paczka & 0.721 & 0.701 & 0.677 & 0.643 & 0.603 & 0.603 & 0.603 & 0.562 & 0.560 & 0.000\\
+Allegro & 0.732 & 0.740 & 0.729 & 0.708 & 0.710 & 0.685 & 0.685 & 0.660 & 0.658 & 0.000\\
+DPD & 0.673 & 0.680 & 0.651 & 0.614 & 0.573 & 0.532 & 0.532 & 0.533 & 0.531 & 0.484\\
+InPost & 0.482 & 0.369 & 0.183 & 0.123 & 0.084 & 0.084 & 0.084 & 0.058 & 0.057 & 0.057\\
+Surplus (EUR/day) & $-$2,648 & 1,186 & 7,554 & 15,341 & 21,904 & 28,935 & 30,001 & 26,438 & 21,163 & 11,297\\
+Welfare (EUR/day) & 93,374 & 96,818 & 92,941 & 88,038 & 82,708 & 81,082 & 81,082 & 66,872 & 48,761 & 23,743\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Cost recovery and carrier-specific fees}\label{s:ramsey}
+
+Table~\ref{tab:ramsey0} repeats Table~\ref{M-tab:ramsey} at $\rho=0$. Carrier-specific fees that maximize the owner's surplus are, at $\rho=1$, 0.415 EUR for FedEx, 0.430 EUR for UPS, 0.475 EUR for Poczta Polska, 0.495 EUR for GLS, 0.505 EUR for ORLEN Paczka, 0.535 EUR for Allegro, 0.565 EUR for DPD, 0.415 EUR for InPost; the surplus is 34,981 EUR a day and welfare 78,952 EUR a day. At $\rho=0$, the surplus is 37,719 EUR a day.
+
+\begin{table}[ht!]
+\centering
+\caption{Welfare-maximizing uniform fee that covers a fixed cost $F$ (EUR per PL a year), $\rho=0$: fee, welfare relative to $W(a^{W})$, and the owner's operating surplus (EUR a day).}\label{tab:ramsey0}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$F$ & $a^{R}$ & \textbf{Welfare} & \textbf{Surplus}\\
+\midrule
+1,000 & 0.074 & 0.997 & 5,861\\
+2,000 & 0.134 & 0.968 & 11,145\\
+3,000 & 0.208 & 0.922 & 16,340\\
+4,000 & 0.242 & 0.917 & 18,870\\
+5,000 & 0.340 & 0.862 & 24,924\\
+6,000 & 0.398 & 0.849 & 28,858\\
+7,000 & 0.480 & 0.803 & 32,992\\
+7,500 & infeasible &  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Size and siting of the shared network}\label{s:size}
+
+Table~\ref{tab:sizeS} reports the three siting rules at six sizes (random sites in proportion to population, a random subset of the existing PL sites, and sites that minimize walking distance), and the two further draws of the baseline rule. Net values subtract 6,333 EUR per PL a year.
+
+\begin{table}[ht!]
+\centering
+\caption{Size and siting of the shared network, $\rho=1$ (EUR a day unless stated).}\label{tab:sizeS}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+\textbf{Siting} & $m$ & $a^{P}$ & \textbf{Surplus} & \textbf{per PL a year} & \textbf{Joining} & \textbf{InPost's share} & $W(a^{P})$ & $W(a^{W})$ & \textbf{Net surplus} & \textbf{Net} $W(a^{W})$\\
+\midrule
+Random & 250 & 0.504 & 9,548 & 13,941 & 7 & 0.020 & 18,148 & 20,087 & 5,210 & 15,749\\
+Random (draw 1) & 500 & 0.468 & 17,391 & 12,695 & 8 & 0.019 & 36,709 & 39,597 & 8,715 & 30,921\\
+Random (draw 2) & 500 & 0.463 & 17,060 & 12,454 & 8 & 0.030 & 36,698 & 39,340 & 8,384 & 30,664\\
+Random (draw 3) & 500 & 0.461 & 17,444 & 12,734 & 8 & 0.029 & 37,139 & 39,460 & 8,768 & 30,785\\
+Random & 1,000 & 0.441 & 25,402 & 9,272 & 8 & 0.052 & 60,840 & 68,284 & 8,050 & 50,932\\
+Random (draw 1) & 1,713 & 0.414 & 30,002 & 6,393 & 8 & 0.084 & 81,086 & 96,823 & 279 & 67,099\\
+Random (draw 2) & 1,713 & 0.417 & 29,976 & 6,387 & 8 & 0.084 & 80,337 & 96,599 & 253 & 66,876\\
+Random (draw 3) & 1,713 & 0.422 & 30,546 & 6,509 & 8 & 0.083 & 81,014 & 96,984 & 822 & 67,261\\
+Random & 2,500 & 0.365 & 28,994 & 4,233 & 8 & 0.103 & 90,868 & 114,138 & $-$14,385 & 70,759\\
+Random & 2,832 & 0.348 & 28,680 & 3,696 & 8 & 0.113 & 94,821 & 119,993 & $-$20,460 & 70,854\\
+Existing sites & 250 & 0.480 & 6,781 & 9,900 & 7 & 0.001 & 13,058 & 14,839 & 2,443 & 10,502\\
+Existing sites & 500 & 0.495 & 12,695 & 9,267 & 7 & 0.002 & 24,905 & 29,295 & 4,019 & 20,620\\
+Existing sites & 1,000 & 0.434 & 18,689 & 6,822 & 8 & 0.007 & 43,327 & 48,319 & 1,338 & 30,967\\
+Existing sites & 1,713 & 0.412 & 23,674 & 5,044 & 8 & 0.012 & 60,047 & 69,387 & $-$6,050 & 39,663\\
+Existing sites & 2,500 & 0.374 & 23,992 & 3,503 & 8 & 0.014 & 67,447 & 79,752 & $-$19,387 & 36,373\\
+Existing sites & 2,832 & 0.360 & 23,980 & 3,091 & 8 & 0.016 & 70,433 & 83,462 & $-$25,160 & 34,322\\
+Min. walking & 250 & 0.530 & 10,907 & 15,925 & 7 & 0.011 & 19,053 & 21,277 & 6,569 & 16,939\\
+Min. walking & 500 & 0.561 & 22,581 & 16,484 & 7 & 0.026 & 38,749 & 43,560 & 13,905 & 34,884\\
+Min. walking & 1,000 & 0.521 & 39,901 & 14,564 & 8 & 0.082 & 78,740 & 83,693 & 22,550 & 66,341\\
+Min. walking & 1,713 & 0.507 & 46,740 & 9,959 & 8 & 0.121 & 105,959 & 121,267 & 17,016 & 91,543\\
+Min. walking & 2,500 & 0.451 & 44,365 & 6,477 & 8 & 0.147 & 118,840 & 141,410 & 986 & 98,031\\
+Min. walking & 2,832 & 0.427 & 42,763 & 5,511 & 8 & 0.157 & 122,123 & 146,675 & $-$6,377 & 97,535\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Robustness}\label{s:robust}
+
+Table~\ref{tab:robust} reports each check of Section~\ref{M-sec:robust} at $\rho=1$ and $\rho=0$. The inconvenience $\tau$ is refitted to InPost's observed PL share when $\theta$ changes ($\tau=0.578$ EUR at $\theta=2$, $1.263$ EUR at $\theta=4$, and $1.952$ EUR at twice the baseline value, $\theta=6.01$ EUR/km) and is held at 0.92 EUR otherwise. The two alternative volume allocations give the carriers below InPost shares proportional to rank$^{-1.69}$ and rank$^{-2.61}$ in place of rank$^{-1}$, with ranks from two to eight; in the steeper one, the smallest carrier receives 1,585 parcels a day. In the reassignment of Allegro's volume, Allegro is removed and its volume is added to the other six carriers below InPost in proportion to their volumes. Table~\ref{tab:rhohet} reports three profiles in which route separation differs across carriers.
+
+Route separation is a parameter and not a choice in the model for the following reason. At a given number of PLs visited $M$ and home stops $H$, the distance $\kappa\sqrt{A}\,[\sqrt{\rho M}+\sqrt{(1-\rho)M+H}]$ is concave in $\rho$ and equals $\kappa\sqrt{A}\sqrt{M+H}$ at $\rho=0$, which is smaller than its value $\kappa\sqrt{A}\,[\sqrt{M}+\sqrt{H}]$ at $\rho=1$. A carrier that chose $\rho$ to minimize this distance would therefore always choose $\rho=0$, whatever its volume, and the formula would not reproduce the separate PL rounds observed for large carriers. Separate rounds arise from vehicle capacity, deposit windows, and the organization of dedicated PL couriers, which the tour-length formula does not price. We therefore treat $\rho_i$ as given, report the full range, and add the profiles of Table~\ref{tab:rhohet}, in which large and small carriers differ.
+
+\begin{table}[ht!]
+\centering
+\caption{Robustness: the owner's fee $a^{P}$ (EUR per parcel), the number of carriers it excludes, InPost's share of parcels sent through shared PLs at that fee, and welfare relative to its maximum. InPost participates in every case; the excluded carriers are among the smallest.}\label{tab:robust}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{$\rho=1$} & \multicolumn{4}{c}{$\rho=0$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{Case} & $a^{P}$ & \textbf{Excl.} & \textbf{InPost} & \textbf{Welfare} & $a^{P}$ & \textbf{Excl.} & \textbf{InPost} & \textbf{Welfare}\\
+\midrule
+Baseline & 0.414 & 0 & 0.084 & 0.837 & 0.491 & 0 & 0.058 & 0.803\\
+$h$ $-20$\% & 0.274 & 0 & 0.084 & 0.843 & 0.348 & 0 & 0.058 & 0.805\\
+$h$ $+20$\% & 0.563 & 0 & 0.058 & 0.800 & 0.630 & 0 & 0.058 & 0.809\\
+$h^{\mathrm{L}}$ $-50$\% & 0.513 & 0 & 0.058 & 0.796 & 0.593 & 0 & 0.058 & 0.782\\
+$h^{\mathrm{L}}$ $+50$\% & 0.396 & 2 & 0.084 & 0.738 & 0.390 & 0 & 0.084 & 0.841\\
+$c$ $-20$\% & 0.406 & 0 & 0.084 & 0.832 & 0.467 & 0 & 0.058 & 0.802\\
+$c$ $+20$\% & 0.426 & 0 & 0.084 & 0.838 & 0.516 & 0 & 0.058 & 0.805\\
+$\ell=0$ & 0.568 & 0 & 0.058 & 0.800 & 0.635 & 0 & 0.058 & 0.809\\
+$\ell$ doubled & 0.311 & 2 & 0.084 & 0.734 & 0.361 & 1 & 0.058 & 0.763\\
+$\omega=0$ & 0.408 & 0 & 0.084 & 0.838 & 0.491 & 0 & 0.058 & 0.804\\
+$\omega=0.05$ & 0.418 & 0 & 0.084 & 0.836 & 0.491 & 0 & 0.058 & 0.801\\
+$\bar\lambda=30$ & 0.396 & 0 & 0.120 & 0.914 & 0.483 & 0 & 0.082 & 0.869\\
+$\bar\lambda=120$ & 0.416 & 0 & 0.057 & 0.763 & 0.489 & 0 & 0.057 & 0.747\\
+$\gamma=0.20$ & 0.437 & 0 & 0.059 & 0.777 & 0.500 & 0 & 0.059 & 0.762\\
+$\gamma=0.50$ & 0.394 & 0 & 0.120 & 0.899 & 0.480 & 0 & 0.081 & 0.841\\
+$\pi=0.50$ & 0.451 & 2 & 0.118 & 0.800 & 0.454 & 0 & 0.118 & 0.885\\
+$\pi=1.20$ & 0.439 & 0 & 0.059 & 0.793 & 0.502 & 0 & 0.059 & 0.789\\
+Volume allocation, rank$^{-1.69}$ & 0.402 & 2 & 0.084 & 0.774 & 0.494 & 2 & 0.058 & 0.733\\
+Volume allocation, rank$^{-2.61}$ & 0.529 & 5 & 0.058 & 0.627 & 0.508 & 4 & 0.058 & 0.674\\
+Market volume $-25$\% & 0.355 & 0 & 0.084 & 0.829 & 0.446 & 0 & 0.058 & 0.777\\
+Market volume $+25$\% & 0.457 & 0 & 0.083 & 0.845 & 0.515 & 0 & 0.057 & 0.815\\
+$\theta=2$, $\tau$ refitted & 0.412 & 0 & 0.084 & 0.859 & 0.511 & 1 & 0.058 & 0.781\\
+$\theta=4$, $\tau$ refitted & 0.412 & 0 & 0.084 & 0.818 & 0.491 & 0 & 0.057 & 0.783\\
+$\theta$ doubled, $\tau$ refitted & 0.409 & 0 & 0.083 & 0.794 & 0.491 & 0 & 0.057 & 0.759\\
+Allegro's volume reassigned & 0.459 & 0 & 0.058 & 0.793 & 0.517 & 0 & 0.058 & 0.802\\
+$\kappa$ $-10$\% & 0.411 & 0 & 0.084 & 0.832 & 0.479 & 0 & 0.058 & 0.803\\
+$\kappa$ $+10$\% & 0.421 & 0 & 0.084 & 0.838 & 0.503 & 0 & 0.058 & 0.803\\
+$\kappa$ $\times0.76$ (routed tours) & 0.404 & 0 & 0.084 & 0.832 & 0.462 & 0 & 0.058 & 0.802\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Route separation that differs across carriers: separate circuits ($\rho_i=1$) or mixed rounds ($\rho_i=0$). Large carriers are InPost, DPD, Allegro, and ORLEN Paczka.}\label{tab:rhohet}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Profile} & \textbf{InPost's threshold} & \textbf{Lowest threshold} & $a^{P}$ & \textbf{Joining} & \textbf{InPost's share} & \textbf{Welfare}\\
+\midrule
+Large separate, small mixed & 0.574 & 0.492 & 0.491 & 8 & 0.058 & 0.795\\
+Large mixed, small separate & 0.589 & 0.419 & 0.418 & 8 & 0.084 & 0.839\\
+InPost separate, others mixed & 0.575 & 0.492 & 0.491 & 8 & 0.058 & 0.803\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Checks of the volume derivative}\label{s:vol}
+
+Table~\ref{tab:volcheck} compares Corollary~\ref{M-cor:total}(a) with a central finite difference of the computed threshold (volume changed by one percent each way) for three carriers taken without own PLs, on the calibrated geometry with the externality switched off ($\gamma=\pi=0$), so that the conditions of the corollary hold; no offer is paid at the threshold in any of these cases. The last column gives the formula of Proposition~\ref{M-prop:forces}, which holds the number of PLs visited fixed ($\varepsilon_i=0$). The finite difference and the corollary differ by at most 0.02 percent. Part (b) is checked on the uniform model with the externality in two steps. First, the derivative of the closed form of Proposition~\ref{M-prop:exact} agrees with Eq.~\eqref{M-eq:scaletotal} to six significant digits in nine cases ($\rho\in\{0,0.5,1\}$ and three combinations of $m$, $q_i$, and $Q_{-i}$), which checks the differentiation; in the seven of these cases in which the closed form is positive, the feedback term is between 4 and 12 percent of the first term in absolute value. Second, a script of the repository (\texttt{proof\_checks}) computes the threshold by bisection on the fee with a search over shares, verifies the hypotheses of the corollary in each case, and compares a central finite difference of this threshold with Eq.~\eqref{M-eq:scaletotal}: in 3,610 cases, the largest gap is below $10^{-7}$ of the sum of the absolute values of the terms of Eq.~\eqref{M-eq:scaletotal}.
+
+Volume also acts through the own network. For a carrier with InPost's 1,713 PLs at $\rho=1$, the threshold under selective listing is 0.360 EUR at 10,000 parcels a day, 0.523 EUR at 40,000, and 0.576 EUR at InPost's volume; for a carrier without own PLs, the corresponding thresholds are 0.473, 0.584, and 0.593 EUR. At 2,500 parcels a day, the thresholds are 0.227 EUR with the own PLs and 0.125 EUR without them, the example cited after Proposition~\ref{M-prop:base}.
+
+\begin{table}[ht!]
+\centering
+\caption{Derivative of the threshold with respect to volume, in EUR per parcel per million parcels a day: finite difference, Corollary~\ref{M-cor:total}(a), and the formula with $\varepsilon_i=0$.}\label{tab:volcheck}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+$\rho$ & \textbf{Volume of} & $q_i$ & $s_i^{*}$ & $M_i$ & $\varepsilon_i$ & \textbf{Finite difference} & \textbf{Corollary 1(a)} & $\varepsilon_i=0$\\
+\midrule
+1 & FedEx & 7,413 & 0.750 & 1,499 & 0.196 & 29.305 & 29.303 & 36.730\\
+1 & GLS & 11,861 & 0.750 & 1,606 & 0.104 & 12.470 & 12.468 & 14.109\\
+1 & DPD & 29,652 & 0.750 & 1,690 & 0.024 & 1.752 & 1.752 & 1.815\\
+0 & FedEx & 7,413 & 0.750 & 1,499 & 0.196 & 19.394 & 19.393 & 26.094\\
+0 & GLS & 11,861 & 0.750 & 1,606 & 0.104 & 7.766 & 7.765 & 9.212\\
+0 & DPD & 29,652 & 0.750 & 1,690 & 0.024 & 0.762 & 0.762 & 0.815\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Routed tours and the continuous approximation}\label{s:tours}
+
+The model prices a round through $n$ stops at $\kappa\sqrt{nA}$, which assumes stops scattered uniformly over the region, while recipients are located by population. We compare the approximation with tours solved by the Lin-Kernighan-Helsgaun heuristic on Euclidean distances rounded to the meter, three draws per case.
+
+\emph{Home rounds.} For stops drawn from the recipient sample, the ratio of the routed tour to $\kappa\sqrt{nA}$ is 0.887, 0.828, 0.804, and 0.763 at 250, 500, 1,000, and 2,000 stops; for stops uniform on a square of the same area, it is 1.045, 1.042, 1.022, and 1.019. Population clustering therefore shortens tours by 11 to 24 percent relative to the approximation, and more at larger $n$. This scales the distance term of Eq.~\eqref{M-eq:decomp}, which is 0.04 to 0.07 EUR of thresholds of 0.42 to 0.57 EUR at $\rho=1$; Table~\ref{tab:robust} reports the results with $\kappa$ multiplied by 0.76.
+
+\emph{Diversion.} Table~\ref{tab:tours} takes $n$ recipients, sends to the shared network the 77.5 percent who are closest to a shared PL (the share that carriers without own PLs reach), and routes the remaining home stops and the PLs used. The home stops that remain are not a random subset: their tour is 3 to 7 percent longer than that of a random subset of the same size. With the PLs on a separate circuit, the routed change in distance lies between 8 percent below and 20 percent above the approximation. With the PLs on the home round, the routed saving is one fifth to one third of the approximated one, because the PLs used lie among the homes they serve, so that replacing homes by nearby PLs shortens the round less than removing the same number of random stops would. The approximation is therefore adequate at $\rho=1$ and overstates the distance saving at $\rho=0$; the distance term at $\rho=0$ is 0.07 to 0.13 EUR per shared-locker parcel across carriers, so an overstatement by a factor of three to five lowers the thresholds at $\rho=0$ in Table~\ref{M-tab:thresholds} by about 0.05 to 0.10 EUR, close to their values at $\rho=1$.
+
+\begin{table}[ht!]
+\centering
+\caption{Routed tours after diversion to shared PLs (km): the tour through all $n$ homes, through the homes that remain, and through a random subset of the same size; and the saving in distance, routed and approximated, with the PLs on a separate circuit and on the home round.}\label{tab:tours}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& & & & & & \multicolumn{2}{c}{\textbf{Separate circuit}} & \multicolumn{2}{c}{\textbf{Home round}}\\
+\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+$n$ & \textbf{Homes left} & \textbf{PLs used} & \textbf{All homes} & \textbf{Homes left} & \textbf{Random} & \textbf{Routed} & \textbf{Approx.} & \textbf{Routed} & \textbf{Approx.}\\
+\midrule
+1,000 & 225 & 611 & 522 & 286 & 277 & $-$151 & $-$165 & 17 & 55\\
+1,000 & 225 & 566 & 511 & 283 & 271 & $-$154 & $-$146 & 16 & 71\\
+1,000 & 225 & 593 & 531 & 301 & 289 & $-$165 & $-$158 & 16 & 62\\
+2,000 & 450 & 909 & 703 & 389 & 375 & $-$148 & $-$135 & 58 & 160\\
+2,000 & 450 & 937 & 696 & 386 & 362 & $-$163 & $-$145 & 54 & 153\\
+2,000 & 450 & 936 & 700 & 390 & 373 & $-$174 & $-$145 & 47 & 153\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Structural separation and the equilibrium concept}\label{s:sep}
+
+\emph{Structural separation.} If the owner held all 2,832 existing PLs and no carrier had PLs of its own, every carrier's outside option would be home delivery. The thresholds at $\rho=1$ are then 0.355 EUR for FedEx, 0.383 EUR for UPS, 0.413 EUR for Poczta Polska, 0.445 EUR for GLS, 0.478 EUR for ORLEN Paczka, 0.512 EUR for Allegro, 0.546 EUR for DPD, 0.589 EUR for InPost. The owner's fee is 0.477 EUR at $\rho=1$ and 0.510 EUR at $\rho=0$; it excludes FedEx, UPS, Poczta Polska, GLS at $\rho=1$ and FedEx, UPS, Poczta Polska at $\rho=0$; and the owner's surplus is 71,111 and 80,846 EUR a day. Welfare at the owner's fee is 0.876 and 0.912 of its maximum, measured against home delivery of every parcel, so its level is not comparable with the tables of the paper, which measure the gain over the existing market. These are the values of the model in which all PLs are pooled and participation is all or nothing, without proprietary outside options.
+
+\emph{Equilibrium.} Each carrier takes the other carriers' volumes through the shared network as given and internalizes the effect of its own volume on the externality (\ref{M-as:info}). At the owner's fee, exactly one participation profile is sustainable at each of $\rho=0$, 0.25, 0.5, 0.75, and 1, and the largest and the smallest equilibrium coincide. The pioneer thresholds are below the follower thresholds by at most 0.021 EUR at $\rho=1$, so the coordination band of Eq.~\eqref{M-eq:band} is empty.
+
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

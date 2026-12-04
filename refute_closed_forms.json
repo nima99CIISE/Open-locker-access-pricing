@@ -1,0 +1,123 @@
+{
+ "draws": 4000,
+ "tests": {
+  "C1 (a) derivative": [
+   2424,
+   0
+  ],
+  "C1 (b) derivative": [
+   3610,
+   0
+  ],
+  "L1 zero offer iff (29)": [
+   1726,
+   0
+  ],
+  "P3 0<sbar<=1": [
+   4000,
+   0
+  ],
+  "P3 S(0)<0": [
+   4000,
+   0
+  ],
+  "P3 S(sbar)=0": [
+   4000,
+   0
+  ],
+  "P3 convex": [
+   4000,
+   0
+  ],
+  "P3 increasing": [
+   4000,
+   0
+  ],
+  "P3 increasing in mu": [
+   3787,
+   0
+  ],
+  "P3 rho decreasing part": [
+   1071,
+   0
+  ],
+  "P3 rho increasing part": [
+   3681,
+   0
+  ],
+  "P3 sbar<=1 above a quarter": [
+   1000,
+   0
+  ],
+  "P4 G' formula": [
+   3601,
+   0
+  ],
+  "P4 G'' convex": [
+   3261,
+   0
+  ],
+  "P4 G(1)-G(s0) identity": [
+   3261,
+   0
+  ],
+  "P4 at most one sign change": [
+   3261,
+   0
+  ],
+  "P4 case (b) at rho=1": [
+   853,
+   0
+  ],
+  "P4 interior share falls with fee": [
+   1538,
+   0
+  ],
+  "P4 maximizer below 1": [
+   2062,
+   0
+  ],
+  "P4 one interior local maximum at most": [
+   2062,
+   0
+  ],
+  "P5 bound": [
+   2324,
+   0
+  ],
+  "P5 equality iff s0 optimal": [
+   1842,
+   0
+  ],
+  "P5 requires s0>sbar": [
+   510,
+   0
+  ],
+  "P5 sign condition": [
+   1145,
+   0
+  ],
+  "P6 (a) sign": [
+   576,
+   0
+  ],
+  "P6 (a) sufficient": [
+   236,
+   0
+  ],
+  "P6 (b) sign": [
+   464,
+   0
+  ],
+  "P6 derivative": [
+   2262,
+   0
+  ]
+ },
+ "largest_gap": {
+  "P6 derivative": 4.469661026304806e-08,
+  "C1 (a) derivative": 3.562748372372424e-08,
+  "C1 (b) derivative": 9.201694883201822e-09
+ },
+ "tolerance": 0.0001
+}
